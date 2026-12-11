@@ -1,0 +1,34 @@
+# Databricks Asset Bundle: deploys the three notebooks as one orchestrated job.
+#   databricks bundle deploy   &&   databricks bundle run reviews_to_retention
+bundle:
+  name: damo630-reviews-to-retention
+
+variables:
+  catalog: { default: workspace }
+  schema: { default: damo630_ecom }
+  category: { default: Video_Games }
+  sample_fraction: { default: "1.0" }
+
+resources:
+  jobs:
+    reviews_to_retention:
+      name: "DAMO630 · Reviews to Retention pipeline"
+      parameters:
+        - { name: catalog, default: "${var.catalog}" }
+        - { name: schema, default: "${var.schema}" }
+        - { name: category, default: "${var.category}" }
+        - { name: sample_fraction, default: "${var.sample_fraction}" }
+      tasks:
+        - task_key: data_and_sentiment
+          notebook_task: { notebook_path: ./notebooks_databricks/01_data_and_sentiment.py }
+        - task_key: recommendations_and_churn
+          depends_on: [{ task_key: data_and_sentiment }]
+          notebook_task: { notebook_path: ./notebooks_databricks/02_recommendations_and_churn.py }
+        - task_key: streaming_and_business_insights
+          depends_on: [{ task_key: recommendations_and_churn }]
+          notebook_task: { notebook_path: ./notebooks_databricks/03_streaming_and_business_insights.py }
+
+targets:
+  dev:
+    default: true
+    mode: development

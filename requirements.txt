@@ -1,0 +1,10 @@
+# Beyond the Databricks serverless runtime (environment version 4)
+lifelines==0.30.3
+vaderSentiment==3.3.2
+# Only needed for running outside Databricks
+pyspark[connect]==4.0.1
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
