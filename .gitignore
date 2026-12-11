@@ -1,0 +1,17 @@
+# Raw data (download from https://amazon-reviews-2023.github.io)
+data/
+*.jsonl
+*.jsonl.gz
+
+# Local outputs
+_local_lakehouse/
+results/
+figures/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Databricks bundle state
+.databricks/
